@@ -76,12 +76,4 @@ Text Classifier (AI)
 - An error workflow that alerts the recruiter when a run fails
 - Several open roles, matched from the email subject
 - Handling for missing attachments, Word files and scanned CVs
-- A human approval step before rejection emails are sent
-
-## Author
-
-**Lasisi Babatunde**
-AI automation | n8n | No-code workflows
-
-- GitHub: Lasisibabatunde(https://github.com/Lasisibabatunde)
-- Email: Lasisibabatundee@gmail.com
+- A human approval step before rejection emails are sent.
