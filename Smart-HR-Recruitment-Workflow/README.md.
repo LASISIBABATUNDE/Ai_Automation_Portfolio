@@ -1,0 +1,107 @@
+# Smart HR Solutions: Automated Recruitment Workflow (n8n)
+
+An n8n workflow that screens job applications automatically. It reads incoming application emails, saves and reads each CV, scores the candidate against a job description with AI, logs everything in Google Sheets, and sends the right reply to each applicant.
+
+> Practice project built to demonstrate no-code automation and AI agent skills.
+
+![Smart HR workflow](workflow.png)
+
+## What it does
+
+1. **Detects applications:** an AI text classifier separates job applications from other emails in a Gmail inbox.
+2. **Stores the CV:** uploads it to Google Drive and logs the applicant in Google Sheets.
+3. **Reads the CV:** extracts text from the PDF.
+4. **Screens with AI:** an agent compares the CV to the job requirements and returns structured JSON:
+   - score (0-100), matched skills, missing skills
+   - recommendation: `shortlist`, `review` or `reject`
+   - a recruiter-facing reason
+   - a kind, candidate-facing feedback note
+5. **Updates the tracker:** writes the score, recommendation and a single `Screened` status to the Applicants sheet.
+6. **Routes the applicant:** a Switch node (case-insensitive, with a fallback output for unexpected values) sends each candidate down one path:
+   - **Shortlist:** interview invitation, sent after a short delay
+   - **Review:** holding email
+   - **Reject:** polite rejection with feedback on where to improve, sent after a 24-48 hour delay so it doesn't arrive instantly
+7. **Marks the email as read:** all three branches end at one Mark as Read node.
+
+## Workflow overview
+
+```
+Gmail Trigger
+   |
+Text Classifier (AI)
+   |-- other --> No Operation
+   |-- application
+          |-- Google Drive (save CV) --> Google Sheets (add applicant)
+          |-- Extract from File (PDF)
+                 |
+              Google Sheets (Get Job Offer)
+                 |
+              AI Agent: HR Assistant (OpenAI + Structured Output Parser)
+                 |
+              Edit Fields
+                 |
+              Google Sheets (update applicant, Status = Screened)
+                 |
+              Switch
+                 |-- shortlist --> Wait --> Gmail (invite)
+                 |-- review ----> Gmail (holding email)
+                 |-- reject ----> Wait --> Gmail (rejection + feedback)
+                 |
+              Gmail (Mark as Read)
+```
+
+## Tech stack
+
+| Tool | Purpose |
+|------|---------|
+| n8n | Workflow automation |
+| Gmail | Receiving applications, sending replies |
+| OpenAI | Email classification and CV screening |
+| Google Drive | CV storage |
+| Google Sheets | Applicant tracker and job offers |
+
+## AI design choices
+
+- **Structured output:** validated JSON drives the Switch and fills the sheet reliably.
+- **Evidence-only scoring:** the prompt (CRISPE format) restricts the model to what is in the CV.
+- **Fairness guardrail:** name, gender, age, nationality, religion and marital status are ignored in scoring.
+- **Fixed email templates:** approved templates keep replies consistent and avoid unapproved promises.
+- **Separate feedback field:** recruiters see the technical reason; rejected candidates get kindly worded feedback.
+- **Delayed rejections:** the Wait node makes the process feel considered rather than instant.
+
+## Lessons from building it
+
+- Two parallel branches writing to the same row gave conflicting statuses (`Received` vs `Screened`). Fixed by writing the status once, after screening.
+- The classifier needed specific category descriptions and a realistic test email to label applications correctly.
+- Switch rules needed case-insensitive matching and a fallback output to catch unexpected values.
+
+## Google Sheets structure
+
+**Applicants:** Name | Email | CV Link | Status | Score | Recommendation | Reason
+
+**Job Offers:** Role | Requirements | Description
+
+## Setup
+
+1. Import `workflow.json` into n8n.
+2. Create credentials for Gmail, Google Drive, Google Sheets and OpenAI.
+3. Create the two sheet tabs and add one row to **Job Offers**.
+4. Create a "CVs" folder in Drive and select it in the Drive node.
+5. Point each Sheets node at your spreadsheet.
+6. Send a test email with a PDF CV and run the workflow.
+
+## Possible improvements
+
+- Deduplication so the same applicant is never processed twice
+- An error workflow that alerts the recruiter when a run fails
+- Several open roles, matched from the email subject
+- Handling for missing attachments, Word files and scanned CVs
+- A human approval step before rejection emails are sent
+
+## Author
+
+**Lasisi Babatunde**
+AI automation | n8n | No-code workflows
+
+- GitHub: [LVS1S1](https://github.com/LVS1S1)
+- Email: Lasisibabatundee@gmail.com
