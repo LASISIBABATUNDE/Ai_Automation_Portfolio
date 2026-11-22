@@ -4,7 +4,6 @@ An n8n workflow that screens job applications automatically. It reads incoming a
 
 > Practice project built to demonstrate no-code automation and AI agent skills.
 
-![Smart HR workflow](workflow.png)
 
 ## What it does
 
@@ -60,26 +59,7 @@ Text Classifier (AI)
 | Google Drive | CV storage |
 | Google Sheets | Applicant tracker and job offers |
 
-## AI design choices
 
-- **Structured output:** validated JSON drives the Switch and fills the sheet reliably.
-- **Evidence-only scoring:** the prompt (CRISPE format) restricts the model to what is in the CV.
-- **Fairness guardrail:** name, gender, age, nationality, religion and marital status are ignored in scoring.
-- **Fixed email templates:** approved templates keep replies consistent and avoid unapproved promises.
-- **Separate feedback field:** recruiters see the technical reason; rejected candidates get kindly worded feedback.
-- **Delayed rejections:** the Wait node makes the process feel considered rather than instant.
-
-## Lessons from building it
-
-- Two parallel branches writing to the same row gave conflicting statuses (`Received` vs `Screened`). Fixed by writing the status once, after screening.
-- The classifier needed specific category descriptions and a realistic test email to label applications correctly.
-- Switch rules needed case-insensitive matching and a fallback output to catch unexpected values.
-
-## Google Sheets structure
-
-**Applicants:** Name | Email | CV Link | Status | Score | Recommendation | Reason
-
-**Job Offers:** Role | Requirements | Description
 
 ## Setup
 
@@ -103,5 +83,5 @@ Text Classifier (AI)
 **Lasisi Babatunde**
 AI automation | n8n | No-code workflows
 
-- GitHub: [LVS1S1](https://github.com/LVS1S1)
+- GitHub: Lasisibabatunde(https://github.com/Lasisibabatunde)
 - Email: Lasisibabatundee@gmail.com
