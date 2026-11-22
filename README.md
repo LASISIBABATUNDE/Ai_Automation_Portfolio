@@ -37,4 +37,4 @@ Each project includes its purpose, tools used, workflow screenshot and the expor
 ## Contact
 
 - Email: Lasisibabatundee@gmail.com
-- GitHub: https://github.com/LVS1S1
+- GitHub: https://github.com/Lasisibabatunde
