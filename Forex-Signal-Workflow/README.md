@@ -13,7 +13,7 @@ An n8n workflow that takes a currency pair from a Telegram message, retrieves ma
 1. **Telegram Trigger** receives a message containing the currency pair, for example USD/JPY.
 2. **HTTP Request nodes** retrieve the market data through API calls:
    - technical analysis on the **1-hour** and **4-hour** timeframes
-   - financial data covering **1-day** and **12-day** periods
+   - financial data covering **1-day** and **7-days** periods
 3. **Code in JavaScript** cleans and restructures the incoming JSON so the AI agent can read it easily.
 4. **AI Agent** (Google Gemini chat model) reads the analysis, covering the timeframe bias, trade idea, key notes and data warnings, and turns it into a clear trade summary.
 5. **Telegram** sends the result back as plain, readable text.
