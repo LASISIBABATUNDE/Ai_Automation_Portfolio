@@ -31,7 +31,7 @@ Each project includes its purpose, tools used, workflow screenshot and the expor
 |---|---|---|
 | [RAG Pipeline & AI Voice-Chat Agent](./RAG-Voice-Chat-Agent) | Voice and chat agent that answers customer enquiries from a business knowledge base, logs leads, books appointments and sends confirmations | n8n, ElevenLabs, OpenAI, Supabase, Google Workspace |
 | [Smart HR Recruitment Workflow](./Smart-HR-Recruitment-Workflow) | Screens job applications from Gmail, scores CVs against a job description with an AI agent, logs results in Google Sheets and sends shortlist, review or rejection emails automatically | n8n, OpenAI, Gmail, Google Drive, Google Sheets |
-| [Automated Financial Audit Workflow](Financial-Audit-Workflow) | Telegram bot that accepts CSV/XLSX uploads, audits the data with a JavaScript findings engine, and replies with an AI-written summary plus a detailed PDF report | n8n, Telegram, OpenAI, PDF.co, JavaScript |
+| [Automated Financial Audit Workflow](Financial-Audit-Workflow) | Telegram bot that accepts CSV/XLSX uploads, audits the data, with a JavaScript findings engine, and finds discrepancies in the database and replies with an AI-written summary plus a detailed PDF report | n8n, Telegram, OpenAI, PDF.co, JavaScript |
 | [CRM Pipeline](./CRM-Pipeline) | Captures leads from Tally forms, stores and updates them in Google Sheets, and sends automatic email follow-ups based on lead status | n8n, Tally, Google Sheets, Gmail |
 | [Forex Signal Workflow](./Forex-Signal-Workflow) |Gathers financial data and Turn Tickers (USD/JPY) technical analysis data (1h and 4h) into a structured trade idea. Demo only, not financial advice | n8n, AI agent, JavaScript |
 
